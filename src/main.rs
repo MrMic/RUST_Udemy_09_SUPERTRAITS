@@ -24,13 +24,21 @@ trait Draw {
     fn draw_object(&self);
 }
 
-trait Shape: Draw {
+trait Shape: Draw + OtherTrait + SomeOtherTrait {
     fn area(&self) -> f32;
     fn perimeter(&self) -> f32 {
         println!("Perimeter is not implemented for this shape.");
         0.0
     }
 }
+
+trait OtherTrait {}
+impl OtherTrait for Square {}
+impl OtherTrait for Rectangle {}
+
+trait SomeOtherTrait {}
+impl SomeOtherTrait for Square {}
+impl SomeOtherTrait for Rectangle {}
 
 impl Shape for Rectangle {
     fn area(&self) -> f32 {
@@ -61,6 +69,23 @@ impl Shape for Square {
         println!("Square area: {}", area_of_square);
         area_of_square
     }
+}
+
+impl Draw for Square {
+    fn draw_object(&self) {
+        println!(
+            "Drawing a square with side: {}, line width: {}, color: {}",
+            self.side, self.info.line_width, self.info.color
+        );
+    }
+}
+
+fn shape_properties<T>(shape: T)
+where
+    T: Shape,
+{
+    shape.area();
+    shape.perimeter();
 }
 
 fn main() {}
